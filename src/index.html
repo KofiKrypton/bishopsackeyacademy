@@ -5,13 +5,280 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="styles.css">
-  <title>Vanilla JavaScript App</title>
+  <title>School Fees Management System</title>
 </head>
 
 <body>
-  <main>
-    <h1>Vanilla JavaScript App</h1>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>School Admin</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span>📊</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-section="students">
+        <span>👥</span> Students
+      </a>
+      <a href="#" class="nav-item" data-section="payments">
+        <span>💰</span> Record Payment
+      </a>
+      <a href="#" class="nav-item" data-section="history">
+        <span>📜</span> Payment History
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="content-section active">
+      <h1>Dashboard Overview</h1>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <h3 id="totalStudents">0</h3>
+            <p>Total Students</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💵</div>
+          <div class="stat-info">
+            <h3 id="totalCollected">$0</h3>
+            <p>Total Collected</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-info">
+            <h3 id="totalPending">$0</h3>
+            <p>Pending Payments</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📝</div>
+          <div class="stat-info">
+            <h3 id="totalTransactions">0</h3>
+            <p>Transactions</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="recent-section">
+        <h2>Recent Payments</h2>
+        <div class="table-container">
+          <table id="recentPaymentsTable">
+            <thead>
+              <tr>
+                <th>Receipt No.</th>
+                <th>Student Name</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Method</th>
+              </tr>
+            </thead>
+            <tbody id="recentPaymentsBody">
+              <tr>
+                <td colspan="5" class="empty-state">No recent payments</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Students Section -->
+    <section id="students" class="content-section">
+      <div class="section-header">
+        <h1>Student Management</h1>
+        <button class="btn btn-primary" id="addStudentBtn">+ Add Student</button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="studentSearch" placeholder="Search students by name or class...">
+      </div>
+
+      <div class="table-container">
+        <table id="studentsTable">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Class</th>
+              <th>Contact</th>
+              <th>Total Fees</th>
+              <th>Paid</th>
+              <th>Balance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentsBody">
+            <tr>
+              <td colspan="8" class="empty-state">No students added yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Payments Section -->
+    <section id="payments" class="content-section">
+      <h1>Record Payment</h1>
+      <div class="form-container">
+        <form id="paymentForm">
+          <div class="form-group">
+            <label for="paymentStudent">Select Student *</label>
+            <select id="paymentStudent" required>
+              <option value="">-- Select Student --</option>
+            </select>
+          </div>
+
+          <div id="studentInfo" class="student-info-card" style="display: none;">
+            <h3>Student Information</h3>
+            <p><strong>Name:</strong> <span id="infoName"></span></p>
+            <p><strong>Class:</strong> <span id="infoClass"></span></p>
+            <p><strong>Total Fees:</strong> <span id="infoTotalFees"></span></p>
+            <p><strong>Amount Paid:</strong> <span id="infoAmountPaid"></span></p>
+            <p><strong>Balance:</strong> <span id="infoBalance" class="balance-amount"></span></p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="paymentAmount">Amount *</label>
+              <input type="number" id="paymentAmount" min="0" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="paymentDate">Payment Date *</label>
+              <input type="date" id="paymentDate" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method *</label>
+              <select id="paymentMethod" required>
+                <option value="Cash">Cash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Check">Check</option>
+                <option value="Mobile Money">Mobile Money</option>
+                <option value="Card">Card</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="paymentTerm">Term/Session *</label>
+              <input type="text" id="paymentTerm" placeholder="e.g., Term 1 2024" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentNotes">Notes (Optional)</label>
+            <textarea id="paymentNotes" rows="3" placeholder="Additional notes..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Record Payment & Generate Receipt</button>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="content-section">
+      <h1>Payment History</h1>
+      
+      <div class="filters-bar">
+        <input type="text" id="historySearch" placeholder="Search by student name or receipt number...">
+        <select id="historyFilter">
+          <option value="all">All Payments</option>
+          <option value="today">Today</option>
+          <option value="week">This Week</option>
+          <option value="month">This Month</option>
+        </select>
+      </div>
+
+      <div class="table-container">
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>Receipt No.</th>
+              <th>Date</th>
+              <th>Student Name</th>
+              <th>Class</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Term</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr>
+              <td colspan="8" class="empty-state">No payment history</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
+
+  <!-- Add Student Modal -->
+  <div id="studentModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add New Student</h2>
+        <span class="close">&times;</span>
+      </div>
+      <form id="studentForm">
+        <div class="form-group">
+          <label for="studentName">Full Name *</label>
+          <input type="text" id="studentName" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentClass">Class *</label>
+            <input type="text" id="studentClass" placeholder="e.g., Grade 10A" required>
+          </div>
+          <div class="form-group">
+            <label for="studentContact">Contact *</label>
+            <input type="tel" id="studentContact" placeholder="Phone number" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="studentFees">Total Fees (Annual) *</label>
+          <input type="number" id="studentFees" min="0" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label for="studentEmail">Email (Optional)</label>
+          <input type="email" id="studentEmail">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Add Student</button>
+          <button type="button" class="btn btn-secondary" id="cancelStudent">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="receiptModal" class="modal">
+    <div class="modal-content receipt-modal">
+      <div class="modal-header no-print">
+        <h2>Payment Receipt</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div id="receiptContent" class="receipt-content">
+        <!-- Receipt will be generated here -->
+      </div>
+      <div class="modal-footer no-print">
+        <button class="btn btn-primary" id="printReceiptBtn">🖨️ Print Receipt</button>
+        <button class="btn btn-secondary" id="closeReceiptBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 
 </html>
